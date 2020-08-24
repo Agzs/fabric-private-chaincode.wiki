@@ -68,6 +68,7 @@ Create, build and test your first private chaincode with this [tutorial](https:/
 
 5. -（可选）镜像的备份与恢复
 
+注：此处的镜像备份好像用处不大，原因是拷贝到目的主机上以后，重新加载运行镜像，好像也得重新根据源码编译
 ```bash
 # 将上述Docker镜像存储到fabric-images文件中
 docker save $(docker images | grep fabric-private-chaincode | awk '{print $1}') -o fabric-private-chaincode-images
