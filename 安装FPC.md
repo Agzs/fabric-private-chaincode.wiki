@@ -1,3 +1,5 @@
+目前问题：镜像已成功制作，但是示例代码尚未调通
+
 **如果只是想安装体验FPC，请直接阅读第三部分**
 
 本文安装流程，参考[README](https://github.com/Agzs/fabric-private-chaincode/blob/concept-release-1.0/README.md)
