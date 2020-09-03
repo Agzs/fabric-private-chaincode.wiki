@@ -1,5 +1,12 @@
 目前问题：镜像已成功制作，但是示例代码尚未调通
 
+注意：go get 翻墙需要设置goproxy, 并且`GO111MODULE=on`
+
+编译fabric-v1.4.3版本的源码时，报错如下，原因是`GO111MODULE=on`，解决方法：`export GO111MODULE=off`
+```
+github.com/hyperledger/fabric/core/chaincode/shim: module github.com/hyperledger/fabric@latest found (v2.1.1+incompatible), but does not contain package github.com/hyperledger/fabric/core/chaincode/shim
+```
+
 **如果只是想安装体验FPC，请直接阅读第三部分**
 
 本文安装流程，参考[README](https://github.com/Agzs/fabric-private-chaincode/blob/concept-release-1.0/README.md)
