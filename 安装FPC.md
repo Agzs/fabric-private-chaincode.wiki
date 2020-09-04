@@ -2,10 +2,11 @@
 
 注意：go get 翻墙需要设置goproxy, 并且`GO111MODULE=on`
 
-编译fabric-v1.4.3版本的源码时，报错如下，原因是`GO111MODULE=on`，解决方法：`export GO111MODULE=off`
+编译fabric-v1.4.3版本的源码时，报错如下:
 ```
 github.com/hyperledger/fabric/core/chaincode/shim: module github.com/hyperledger/fabric@latest found (v2.1.1+incompatible), but does not contain package github.com/hyperledger/fabric/core/chaincode/shim
 ```
+上述版本不匹配的原因是因为`GO111MODULE=on`，go mod自动找包，解决方法是在编译前：`export GO111MODULE=off`
 
 **如果只是想安装体验FPC，请直接阅读第三部分**
 
@@ -37,23 +38,10 @@ cd utils/docker
 make dev
 ```
 
-上述指令可能会报错，比如“i/o timeout”，可以将`fabric-private-chaincode/utils/docker/dev/Dockerfile`中的下述命令注释掉
+上述指令可能会报错，比如“i/o timeout”，这是由于墙的问题，需要设置goproxy如下，然后重新`make dev`
 ```
-# RUN go get github.com/golang/protobuf/proto \
-#  && go get github.com/pkg/errors \
-#  && go get golang.org/x/tools/cmd/goimports \
-#  && go get golang.org/x/sync/semaphore \
-#  && go get github.com/spf13/viper
-```
-手动在命令行执行上述指令，然后重新编译
-```
-go get -v github.com/golang/protobuf/proto
-go get -v github.com/pkg/errors
-go get -v golang.org/x/tools/cmd/goimports 
-go get -v golang.org/x/sync/semaphore 
-go get -v github.com/spf13/viper
-
-make dev
+export GO111MODULE=on
+export GOPROXY=https://goproxy.cn
 ```
 
 3. 查看镜像`docker images`
@@ -65,15 +53,25 @@ hyperledger/fabric-private-chaincode-dev    latest              912645f1c67f    
 hyperledger/fabric-private-chaincode-base   cr1.0.1             112de60e000f        3 hours ago         591MB
 hyperledger/fabric-private-chaincode-base   latest              112de60e000f        3 hours ago         591MB
 ubuntu                                      bionic              6526a1858e5d        4 days ago          64.2MB
+
+REPOSITORY                                      TAG                 IMAGE ID            CREATED             SIZE
+hyperledger/fabric-private-chaincode-dev        cr1.0.1             24adedf2e531        3 days ago          1.94GB
+hyperledger/fabric-private-chaincode-ccenv      cr1.0.1             a9b9ec64d075        3 days ago          593MB
+hyperledger/fabric-private-chaincode-base       cr1.0.1             a9b9ec64d075        3 days ago          593MB
+hyperledger/fabric-private-chaincode-base       latest              a9b9ec64d075        3 days ago          593MB
+
 ```
 
 4. 运行使用
 ```
 cd utils/docker
 make run
+# 进入容器后，执行以下指令
+export GO111MODULE=on
+make godeps
+cp -r /protject/src/
 ```
 Create, build and test your first private chaincode with this [tutorial](https://github.com/Agzs/fabric-private-chaincode/blob/concept-release-1.0/examples/README.md)
-
 
 5. -（可选）镜像的备份与恢复
 
