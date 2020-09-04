@@ -66,10 +66,9 @@ hyperledger/fabric-private-chaincode-base       latest              a9b9ec64d075
 ```
 cd utils/docker
 make run
-# 进入容器后，执行以下指令
-export GO111MODULE=on
-make godeps
-cp -r /protject/src/
+# 进入容器后，执行以下指令，编译.so链接库
+export GO111MODULE=off
+make plugins
 ```
 Create, build and test your first private chaincode with this [tutorial](https://github.com/Agzs/fabric-private-chaincode/blob/concept-release-1.0/examples/README.md)
 
