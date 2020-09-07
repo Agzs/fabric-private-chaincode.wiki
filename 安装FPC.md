@@ -1,4 +1,4 @@
-目前问题：镜像已成功制作，但是示例代码尚未调通
+目前问题：镜像已成功制作，代码编译调通，但是涉及fabric的部分尚未完全运行
 
 注意：go get 翻墙需要设置goproxy, 并且`GO111MODULE=on`
 
@@ -70,7 +70,7 @@ make run
 export GO111MODULE=off
 make plugins
 ```
-Create, build and test your first private chaincode with this [tutorial](https://github.com/Agzs/fabric-private-chaincode/blob/concept-release-1.0/examples/README.md)
+创建、编译和测试示例私有链码，请参考[官方教程](https://github.com/Agzs/fabric-private-chaincode/blob/concept-release-1.0/examples/README.md)
 
 5. -（可选）镜像的备份与恢复
 
